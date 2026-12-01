@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог товаров интернет-магазина">
+  <title>Nord — каталог товаров</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Nord — главная">nord<span>.</span></a>
+  <div class="topbar-note">Технологии для повседневной жизни</div>
+  <button class="cart-button" id="cartButton" type="button">Корзина <span id="cartCount">0</span></button>
+</header>
+<main class="layout">
+  <aside class="sidebar" aria-label="Фильтры каталога">
+    <div class="sidebar-heading"><h2>Фильтры</h2><button id="resetFilters" class="text-button" type="button">Сбросить</button></div>
+    <label class="field-label" for="categoryFilter">Категория</label>
+    <select id="categoryFilter"><option value="">Все категории</option></select>
+    <label class="field-label" for="minPrice">Цена, ₽</label>
+    <div class="price-fields">
+      <input id="minPrice" type="number" min="0" placeholder="От" aria-label="Минимальная цена">
+      <input id="maxPrice" type="number" min="0" placeholder="До" aria-label="Максимальная цена">
+    </div>
+    <label class="field-label" for="searchInput">Название товара</label>
+    <input id="searchInput" type="search" placeholder="Например, ноутбук">
+    <button id="applyFilters" class="primary-button full" type="button">Применить</button>
+    <p class="sidebar-hint">Используйте фильтры, чтобы быстрее найти нужное.</p>
+  </aside>
+
+  <section class="catalog" aria-labelledby="catalogTitle">
+    <div class="catalog-head">
+      <div><p class="eyebrow">NORD STORE / КАТАЛОГ</p><h1 id="catalogTitle">Товары для вашего ритма</h1>
+      <p class="muted" id="resultCount">Загружаем каталог…</p></div>
+      <button id="addProductButton" class="primary-button" type="button">＋ Добавить товар</button>
+    </div>
+    <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    <nav id="pagination" class="pagination" aria-label="Страницы каталога"></nav>
+  </section>
+</main>
+
+<dialog id="productDialog" class="dialog">
+  <form id="productForm" class="dialog-card">
+    <div class="dialog-head"><div><p class="eyebrow">УПРАВЛЕНИЕ КАТАЛОГОМ</p><h2 id="formTitle">Новый товар</h2></div>
+      <button class="icon-button" type="button" data-close="productDialog" aria-label="Закрыть">×</button></div>
+    <input type="hidden" id="productId">
+    <label class="field-label" for="productName">Название</label><input id="productName" required maxlength="120">
+    <label class="field-label" for="productCategory">Категория</label><select id="productCategory" required></select>
+    <div class="form-row">
+      <div><label class="field-label" for="productPrice">Цена, ₽</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
+      <div><label class="field-label" for="productStock">Остаток, шт.</label><input id="productStock" type="number" min="0" step="1" required></div>
+    </div>
+    <label class="field-label" for="productDescription">Описание</label><textarea id="productDescription" rows="3" maxlength="2000"></textarea>
+    <p id="formError" class="error" role="alert"></p>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close="productDialog">Отмена</button><button class="primary-button" type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+
+<dialog id="detailsDialog" class="dialog"><div class="dialog-card">
+  <div class="dialog-head"><div><p class="eyebrow">ИНФОРМАЦИЯ О ТОВАРЕ</p><h2 id="detailName"></h2></div>
+    <button class="icon-button" type="button" data-close="detailsDialog" aria-label="Закрыть">×</button></div>
+  <p id="detailCategory" class="muted"></p><p id="detailDescription"></p><div class="detail-bottom"><strong id="detailPrice"></strong><span id="detailStock"></span></div>
+  <div class="dialog-actions"><button id="detailEdit" class="secondary-button" type="button">Редактировать</button><button class="primary-button" type="button" data-close="detailsDialog">Готово</button></div>
+</div></dialog>
+
+<dialog id="cartDialog" class="dialog"><div class="dialog-card">
+  <div class="dialog-head"><div><p class="eyebrow">ВАШ ВЫБОР</p><h2>Корзина</h2></div><button class="icon-button" type="button" data-close="cartDialog" aria-label="Закрыть">×</button></div>
+  <div id="cartItems" class="cart-items"></div><p class="cart-total" id="cartTotal"></p>
+  <div class="dialog-actions"><button class="secondary-button" id="clearCart" type="button">Очистить</button><button class="primary-button" type="button" data-close="cartDialog">Продолжить</button></div>
+</div></dialog>
+<script type="module" src="/static/js/app.js"></script>
+</body></html>
+0
