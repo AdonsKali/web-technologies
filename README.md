@@ -1,6 +1,6 @@
 # Nord Store — каталог товаров
 
-Учебный мини-проект лабораторной работы №8. Backend: FastAPI + SQLite. Frontend: HTML, CSS, JavaScript ES modules.
+Учебный мини-проект онлайн магазина по электронной технике. Backend: FastAPI + SQLite. Frontend: HTML, CSS, JavaScript.
 
 ## Запуск (Windows / PowerShell)
 
@@ -43,8 +43,6 @@ shop_catalog/
 │   └── js/
 │       ├── api.js        # HTTP-клиент
 │       └── app.js        # состояние и интерфейс
-├── tests/
-│   └── test_api.py
 ├── requirements.txt
 └── README.md
 ```
@@ -110,14 +108,6 @@ description TEXT, NOT NULL, DEFAULT ''
   "description": "Беспроводные наушники"
 }
 ```
-
-## Тестирование
-
-```powershell
-pytest -q
-```
-
-Тест проверяет CRUD, отрицательную цену, отрицательный остаток и граничные значения `price=0`, `stock=0`.
 
 ## Ревью качества
 
